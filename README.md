@@ -30,6 +30,7 @@ pixops photo.jpg --max 800 --blur 2 -o soft.jpg
 pixops tile.png --corners 48 -o rounded.png
 pixops photo.jpg --border 8 --border-color "#111111" -o framed.jpg
 pixops photo.jpg --brightness 1.1 --contrast 1.2 -o punchy.jpg
+pixops photo.jpg --saturate 1.3 -o vivid.jpg
 pixops product.jpg --canvas 1000x1000 --bg "#FFFFFF" -o product.png
 pixops cutout.png --canvas 1000x1000 --bg transparent -o tile.png
 pixops cutout.png --pad 40 --bg transparent -o padded.png
@@ -89,6 +90,12 @@ Lift a flat phone photo a little. `1.0` is unchanged; values above `1` brighten 
 process("photo.jpg", "punchy.jpg", brightness=1.1, contrast=1.2)
 ```
 
+Push color without touching brightness. `0` is grayscale; above `1` makes hues stronger:
+
+```python
+process("photo.jpg", "vivid.jpg", saturate=1.3)
+```
+
 Catalog tile (subject fitted, white square, or a transparent one for a cutout):
 
 ```python
@@ -126,6 +133,7 @@ process("cutout.png", "padded.png", pad=40, background="transparent")
 | `--gray` / `gray` | black and white |
 | `--brightness` / `brightness` | brightness factor; `1.0` unchanged |
 | `--contrast` / `contrast` | contrast factor; `1.0` unchanged |
+| `--saturate` / `saturate` | saturation factor; `1.0` unchanged, `0` grayscale |
 | `--format` / `fmt` | png, jpg, webp, avif |
 | `--quality` | JPEG/WebP quality |
 | `--max-bytes` | drop quality, then scale, until it fits |
@@ -144,7 +152,7 @@ Copy-paste recipes: [USAGE.md](USAGE.md). Runnable scripts live in `examples/`.
 
 ## How it works
 
-`pixops` is a thin API over Pillow. It loads the photo, applies the transforms you asked for (crop, resize, canvas, pad, border, grayscale, brightness, contrast, rotate, flip, blur, sharpen, rounded corners), then encodes PNG, JPEG, WebP, or AVIF. Crop runs before resize, so `--crop 1:1 --max 1200` is a 1200px square. Brightness and contrast run after grayscale and before blur. `--blur` is a Gaussian blur after those steps, in output pixels, including the alpha channel. `--sharpen` is an unsharp mask after the blur. `--border` draws a stroke after padding; `--corners` clips the outer edge last so the stroke is included. `--max-bytes` lowers quality first and scales the image only if it still does not fit. `--strip` drops EXIF and ICC on save; otherwise remaining tags are kept. Everything runs on your machine.
+`pixops` is a thin API over Pillow. It loads the photo, applies the transforms you asked for (crop, resize, canvas, pad, border, grayscale, brightness, contrast, saturate, rotate, flip, blur, sharpen, rounded corners), then encodes PNG, JPEG, WebP, or AVIF. Crop runs before resize, so `--crop 1:1 --max 1200` is a 1200px square. Tone controls run after grayscale and before blur. `--blur` is a Gaussian blur after those steps, in output pixels, including the alpha channel. `--sharpen` is an unsharp mask after the blur. `--border` draws a stroke after padding; `--corners` clips the outer edge last so the stroke is included. `--max-bytes` lowers quality first and scales the image only if it still does not fit. `--strip` drops EXIF and ICC on save; otherwise remaining tags are kept. Everything runs on your machine.
 
 ## License
 

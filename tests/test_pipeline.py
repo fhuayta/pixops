@@ -97,6 +97,15 @@ def test_cli_transparent_canvas(tmp_path: Path) -> None:
     assert out.getpixel((0, 0))[3] == 0
 
 
+def test_cli_saturate(tmp_path: Path) -> None:
+    src = tmp_path / "photo.png"
+    Image.new("RGB", (20, 20), (220, 40, 40)).save(src)
+    dest = tmp_path / "vivid.png"
+    assert main([str(src), "--saturate", "0", "-o", str(dest)]) == 0
+    pixel = Image.open(dest).getpixel((0, 0))
+    assert pixel[0] == pixel[1] == pixel[2]
+
+
 def test_cli_brightness_contrast(tmp_path: Path) -> None:
     src = tmp_path / "photo.png"
     Image.new("RGB", (20, 20), (180, 180, 180)).save(src)

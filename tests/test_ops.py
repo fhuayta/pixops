@@ -15,6 +15,7 @@ from pixops.ops import (
     pad,
     resize,
     round_corners,
+    saturate,
     sharpen,
     strip_metadata,
 )
@@ -201,6 +202,20 @@ def test_brightness_rejects_negative() -> None:
     image = Image.new("RGB", (4, 4), "red")
     with pytest.raises(TransformError, match="brightness"):
         brightness(image, -0.1)
+
+
+def test_saturate_zero_is_grayscale() -> None:
+    image = Image.new("RGB", (8, 8), (220, 40, 40))
+    out = saturate(image, 0)
+    pixel = out.getpixel((0, 0))
+    assert pixel[0] == pixel[1] == pixel[2]
+
+
+def test_saturate_keeps_alpha() -> None:
+    image = Image.new("RGBA", (8, 8), (220, 40, 40, 170))
+    out = saturate(image, 1.4)
+    assert out.mode == "RGBA"
+    assert out.getpixel((0, 0))[3] == 170
 
 
 def test_border_adds_stroke() -> None:

@@ -29,6 +29,7 @@ from pixops.ops import (
     resize,
     rotate,
     round_corners,
+    saturate as saturate_image,
     sharpen as sharpen_image,
 )
 
@@ -65,6 +66,7 @@ def process(
     gray: bool = False,
     brightness: float | None = None,
     contrast: float | None = None,
+    saturate: float | None = None,
     degrees: float = 0,
     flip_x: bool = False,
     flip_y: bool = False,
@@ -91,6 +93,8 @@ def process(
         image = brightness_image(image, brightness)
     if contrast is not None:
         image = contrast_image(image, contrast)
+    if saturate is not None:
+        image = saturate_image(image, saturate)
     if degrees:
         image = rotate(image, degrees)
     if flip_x or flip_y:

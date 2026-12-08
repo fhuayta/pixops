@@ -269,8 +269,6 @@ def border(
     out_w = image.width + width * 2
     out_h = image.height + width * 2
     board = Image.new(mode, (out_w, out_h), fill)
-    # Paste without a mask so the interior keeps its own alpha instead of
-    # compositing over the stroke.
     board.paste(image.convert(mode), (width, width))
     return board
 
@@ -303,7 +301,14 @@ def _enhance_rgb(
         raise TransformError(f"{kind} factor cannot be negative")
     if abs(factor - 1.0) < 1e-9:
         return image.copy()
-    enhancer_cls = ImageEnhance.Brightness if kind == "brightness" else ImageEnhance.Contrast
+    enhancers = {
+        "brightness": ImageEnhance.Brightness,
+        "contrast": ImageEnhance.Contrast,
+        "saturate": ImageEnhance.Color,
+    }
+    enhancer_cls = enhancers.get(kind)
+    if enhancer_cls is None:
+        raise TransformError(f"unknown enhance kind {kind!r}")
     if image.mode in {"RGBA", "LA"}:
         alpha = image.getchannel("A")
         rgb = enhancer_cls(image.convert("RGB")).enhance(factor)
@@ -323,6 +328,11 @@ def brightness(image: Image.Image, factor: float) -> Image.Image:
 def contrast(image: Image.Image, factor: float) -> Image.Image:
     """Scale contrast. 1.0 leaves the image unchanged; 0 is flat gray."""
     return _enhance_rgb(image, kind="contrast", factor=factor)
+
+
+def saturate(image: Image.Image, factor: float) -> Image.Image:
+    """Scale color saturation. 1.0 leaves the image unchanged; 0 is grayscale."""
+    return _enhance_rgb(image, kind="saturate", factor=factor)
 
 
 def blur(image: Image.Image, radius: float = 2) -> Image.Image:

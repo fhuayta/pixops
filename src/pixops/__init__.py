@@ -14,6 +14,7 @@ from pixops.ops import (
     pad,
     resize,
     round_corners,
+    saturate,
     sharpen,
     strip_metadata,
 )
@@ -39,10 +40,11 @@ __all__ = [
     "process_many",
     "resize",
     "round_corners",
+    "saturate",
     "save_bytes",
     "sharpen",
     "strip_metadata",
     "__version__",
 ]
 
-__version__ = "0.1.9"
+__version__ = "0.1.10"

@@ -25,6 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  pixops tile.png --corners 48 -o rounded.png\n"
             "  pixops photo.jpg --border 8 --border-color '#111111' -o framed.jpg\n"
             "  pixops photo.jpg --brightness 1.1 --contrast 1.2 -o punchy.jpg\n"
+            "  pixops photo.jpg --saturate 1.3 -o vivid.jpg\n"
             "  pixops photo.jpg --format webp --max-bytes 150kb\n"
             "  pixops photo.jpg --max 1200 --strip -o clean.jpg"
         ),
@@ -79,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=float,
         metavar="FACTOR",
         help="contrast multiplier; 1.0 is unchanged, 0 is flat gray",
+    )
+    parser.add_argument(
+        "--saturate",
+        type=float,
+        metavar="FACTOR",
+        help="saturation multiplier; 1.0 is unchanged, 0 is grayscale",
     )
     parser.add_argument(
         "--blur",
@@ -171,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
             gray=args.gray,
             brightness=args.brightness,
             contrast=args.contrast,
+            saturate=args.saturate,
             degrees=args.rotate,
             flip_x=args.flip_x,
             flip_y=args.flip_y,

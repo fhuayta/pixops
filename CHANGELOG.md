@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10
+
+- Saturation (`--saturate 1.3` / `saturate=1.3`). Factor `1.0` is unchanged; `0` is grayscale. Alpha is preserved.
+
 ## 0.1.9
 
 - Brightness and contrast (`--brightness 1.1`, `--contrast 1.2`). Factor `1.0` is unchanged. Alpha is preserved.

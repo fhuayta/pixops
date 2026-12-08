@@ -62,6 +62,20 @@ from pixops import process
 process("photo.jpg", "punchy.jpg", brightness=1.1, contrast=1.2)
 ```
 
+## Saturation
+
+Factor `1.0` leaves color alone. Above `1` makes hues stronger; `0` is grayscale:
+
+```bash
+pixops photo.jpg --saturate 1.3 -o vivid.jpg
+```
+
+```python
+from pixops import process
+
+process("photo.jpg", "vivid.jpg", saturate=1.3)
+```
+
 ## Blur
 
 Soften a photo after it has been resized. The radius is in output pixels. On a cutout, the alpha is blurred too, which feathers the edge:
