@@ -1,12 +1,31 @@
 # pixops
 
+[![PyPI version](https://img.shields.io/pypi/v/pixops.svg)](https://pypi.org/project/pixops/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pixops.svg)](https://pypi.org/project/pixops/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Local image utilities. Resize, convert, compress, grayscale, or drop a photo onto a fixed canvas. Nothing is uploaded.
 
 Sister library of [cleanbg](https://github.com/fhuayta/cleanbg) (background removal). This package is only [Pillow](https://python-pillow.org/) — no ONNX models, no GPU.
 
-## Install
+## Features
 
-Python 3.11+.
+- CLI and Python API
+- Resize by longest side or width/height with contain, cover, or stretch
+- Center crop by ratio or pixel box
+- Catalog canvas and padding with solid or transparent fill
+- Grayscale, brightness, contrast, and saturation
+- Gaussian blur, unsharp sharpen, border, and rounded corners
+- Encode PNG, JPEG, WebP, or AVIF with quality and max-bytes targets
+- Strip EXIF/ICC on save; EXIF orientation applied on load
+- Batch a folder of images
+
+## Requirements
+
+- Python 3.9+
+- Pillow
+
+## Install
 
 ```bash
 pip install pixops
@@ -51,7 +70,7 @@ print(result.output, result.bytes_written)
 
 `source` can be a path, `Path`, `PIL.Image`, bytes, or an open file. Skip `output` if you only want the image object.
 
-A folder does not need a model — each file is cheap:
+Batch a folder:
 
 ```python
 from pixops import process_many
@@ -60,63 +79,16 @@ for item in process_many("shots/", "out/", max_side=1000, gray=True):
     print(item.source, "->", item.output)
 ```
 
-Center crop to a square, then shrink:
+Common transforms:
 
 ```python
 process("photo.jpg", "square.webp", crop="1:1", max_side=1200, sharpen=True)
-```
-
-Soften after resize. The radius is in output pixels, and an alpha channel is blurred with the color:
-
-```python
 process("photo.jpg", "soft.jpg", max_side=800, blur=2)
-```
-
-Round the outer corners after every other transform. PNG and WebP keep the clipped corners transparent; JPEG flattens them to white:
-
-```python
 process("tile.png", "rounded.png", corners=48)
-```
-
-Frame a photo with a solid stroke. The color is separate from the canvas fill so catalog tiles can stay white while the border is dark:
-
-```python
 process("photo.jpg", "framed.jpg", border=8, border_color="#111111")
-```
-
-Lift a flat phone photo a little. `1.0` is unchanged; values above `1` brighten or add punch:
-
-```python
 process("photo.jpg", "punchy.jpg", brightness=1.1, contrast=1.2)
-```
-
-Push color without touching brightness. `0` is grayscale; above `1` makes hues stronger:
-
-```python
 process("photo.jpg", "vivid.jpg", saturate=1.3)
-```
-
-Catalog tile (subject fitted, white square, or a transparent one for a cutout):
-
-```python
-process(
-    "product.jpg",
-    "tile.png",
-    canvas_size=(1000, 1000),
-    background="#FFFFFF",
-)
-
-process(
-    "cutout.png",
-    "tile.png",
-    canvas_size=(1000, 1000),
-    background="transparent",
-)
-```
-
-Extra margin without locking the size:
-
-```python
+process("product.jpg", "tile.png", canvas_size=(1000, 1000), background="#FFFFFF")
 process("cutout.png", "padded.png", pad=40, background="transparent")
 ```
 
@@ -152,8 +124,8 @@ Copy-paste recipes: [USAGE.md](USAGE.md). Runnable scripts live in `examples/`.
 
 ## How it works
 
-`pixops` is a thin API over Pillow. It loads the photo, applies the transforms you asked for (crop, resize, canvas, pad, border, grayscale, brightness, contrast, saturate, rotate, flip, blur, sharpen, rounded corners), then encodes PNG, JPEG, WebP, or AVIF. Crop runs before resize, so `--crop 1:1 --max 1200` is a 1200px square. Tone controls run after grayscale and before blur. `--blur` is a Gaussian blur after those steps, in output pixels, including the alpha channel. `--sharpen` is an unsharp mask after the blur. `--border` draws a stroke after padding; `--corners` clips the outer edge last so the stroke is included. `--max-bytes` lowers quality first and scales the image only if it still does not fit. `--strip` drops EXIF and ICC on save; otherwise remaining tags are kept. Everything runs on your machine.
+`pixops` is a thin API over Pillow. It loads the photo, applies the transforms you asked for, then encodes PNG, JPEG, WebP, or AVIF. Everything runs on your machine.
 
 ## License
 
-MIT © [Franz Huayta Quevedo](https://github.com/fhuayta).
+MIT © [Franz Huayta](https://github.com/fhuayta).

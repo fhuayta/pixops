@@ -8,44 +8,66 @@ version = "0.1.10"
 description = "Local image utilities: resize, convert, compress, grayscale, canvas."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11"
+requires-python = ">=3.9"
 authors = [
-  { name = "Franz Huayta Quevedo", email = "franz.huayta.q@gmail.com" },
+  { name = "Franz Huayta", email = "fhuayta@outlook.com" },
 ]
 keywords = [
   "image-processing",
   "resize",
   "webp",
+  "jpeg",
+  "png",
   "cli",
+  "pillow",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
+  "Environment :: Console",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Multimedia :: Graphics",
   "Topic :: Scientific/Engineering :: Image Processing",
+  "Typing :: Typed",
 ]
 dependencies = [
   "pillow>=10.0.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "build>=1.2", "twine>=5.0"]
 
 [project.scripts]
 pixops = "pixops.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/fhuayta/pixops"
-Source = "https://github.com/fhuayta/pixops"
+Repository = "https://github.com/fhuayta/pixops"
 Issues = "https://github.com/fhuayta/pixops/issues"
+Changelog = "https://github.com/fhuayta/pixops/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pixops"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/README.md",
+  "/USAGE.md",
+  "/CHANGELOG.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -3,6 +3,7 @@
 ## 0.1.10
 
 - Saturation (`--saturate 1.3` / `saturate=1.3`). Factor `1.0` is unchanged; `0` is grayscale. Alpha is preserved.
+- Packaging polish for PyPI (metadata, Trusted Publishing workflow, README badges).
 
 ## 0.1.9
 
