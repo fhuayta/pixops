@@ -22,7 +22,7 @@ Sister library of [cleanbg](https://github.com/fhuayta/cleanbg) (background remo
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.11+
 - Pillow
 
 ## Install
